@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../data/repositories/booking/booking_repository.dart';
 import '../../../data/repositories/user/user_repository.dart';
+import '../../../routing/routes.dart';
 import '../../auth/logout/view_models/logout_viewmodel.dart';
 import '../view_models/home_viewmodel.dart';
 import 'home_screen.dart';
@@ -30,6 +32,14 @@ class _HomeScreenContainerState extends State<HomeScreenContainer> {
       bookingRepository: context.read<BookingRepository>(),
       userRepository: context.read<UserRepository>(),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (GoRouterState.of(context).matchedLocation == Routes.home) {
+      _viewModel.load.execute();
+    }
   }
 
   @override
